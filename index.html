@@ -121,20 +121,41 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 .more{font-size:13px;color:var(--accent)}
 
 /* Bottom */
-.reflex{flex:1 1 100%;min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.reflex{
+  flex:1 1 100%;min-width:0;padding:24px 28px;display:flex;flex-direction:column;gap:16px;
+  background:
+    linear-gradient(rgba(26,17,13,.84), rgba(26,17,13,.9)),
+    url('./fondo-reflexion.jpg') center / cover no-repeat;
+}
 .fuentes{flex:1 1 100%;min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .reflex h2,.fuentes h2{font-family:'Pinyon Script',cursive;
   font-size:38px;
   line-height:1.1;}
 .hd{display:flex;align-items:center;gap:12px}
-.rbody{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
-.rimg{flex:0 0 210px;width:210px;height:116px;border-radius:14px;border:1px solid rgba(242,178,122,.5);background:linear-gradient(180deg,#e8914f,#b9552f 45%,#3a1d14) center/cover;overflow:hidden}
-.rtext{flex:1 1 320px;min-width:0}
-.rtext p{margin:0 0 12px;font-size:16px;line-height:1.55;color:var(--soft)}
-.rtext p:last-child{margin-bottom:0}
-.rtext .txt{position:relative;overflow:hidden}
+.rbody{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.rimg{
+  flex:0 0 220px;width:220px;min-height:132px;padding:16px;border-radius:16px;
+  border:1px solid rgba(242,178,122,.45);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(245,230,211,.12);
+  background:radial-gradient(circle at 20% 20%,rgba(242,178,122,.22),transparent 65%),linear-gradient(145deg,#3d2318,#1f120d);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;
+}
+.rimg span{font-family:'Pinyon Script',cursive;font-size:34px;line-height:1;color:var(--accent)}
+.rimg small{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#e7c9a9}
+.rtext{
+  flex:1 1 340px;min-width:0;padding-left:20px;
+  border-left:2px solid rgba(242,178,122,.35);
+}
+.rtext .txt{position:relative;overflow:hidden;text-align:left}
+.rtext .txt:not(.collapsed){
+  columns:2 260px;
+  column-gap:28px;
+}
+.rtext .txt p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--soft);break-inside:avoid}
 .rtext .txt.collapsed{max-height:7.8em}
-.rtext .txt.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.6em;background:linear-gradient(rgba(42,28,22,0),rgba(42,28,22,.98))}
+.rtext .txt.collapsed::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2.6em;
+  background:linear-gradient(rgba(26,17,13,0),rgba(26,17,13,.95));
+}
 .linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:15px}
 .fuentes p{margin:0;font-size:16px;color:var(--soft)}
 .refs{width:100%;margin:0;padding-left:1.6em;columns:2 340px;column-gap:40px;font-size:14px;line-height:1.5;color:var(--soft)}
@@ -231,7 +252,8 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
       <h2>Reflexión final</h2>
     </div>
     <div class="rbody">
-      <div class="rimg" role="img" aria-label="Foto familiar"></div>
+      <div class="rimg"<span>Memoria &amp; Raíces</span>
+  <small>Banda Sonora Familiar</small></div>
       <div class="rtext">
         <div class="txt collapsed" id="rText">
           <p>Elaborar este proyecto fue una experiencia novedosa, curiosa e incluso divertida, personalmente me permitió encontrar grandes enseñanzas en algo tan cotidiano como lo es la música, un elemento que muchas veces simplemente acompaña nuestro día a día sin que nos detengamos a pensar en lo que representa. Un elemento que termina siendo arte.</p>
