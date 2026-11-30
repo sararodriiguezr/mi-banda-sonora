@@ -66,7 +66,7 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 /* Playlist */
 .playlist{flex:1 1 340px;min-width:300px;padding:22px 24px;display:flex;flex-direction:column;gap:12px}
 .ph{display:flex;align-items:flex-start;gap:14px}
-.ph h2{font-family:'Pinyon Script',cursive;font-size:46px,line-height:1.1;}
+.ph h2{font-family:'Pinyon Script',cursive;font-size:46px;line-height:1.1;}
 .ph p{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--accent);overflow-wrap:anywhere}
 .ph p a{color:#ffd3a8}
 .pl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -94,7 +94,7 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
   line-height:1.1;}
 .arrows{display:flex;gap:10px}
 .arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--cream);background:transparent;color:var(--cream);display:flex;align-items:center;justify-content:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;align-items:start}
 .song{position:relative;overflow:hidden;min-height:176px;border-radius:18px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;background-size:cover;background-position:center}
 .song .top{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 12px 0}
 .tag{padding:4px 12px;border-radius:999px;background:rgba(20,12,9,.7);border:1px solid rgba(245,230,211,.35);font-size:12px}
@@ -104,6 +104,15 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 .song .bottom div{flex:1;min-width:0}
 .song h3{font-size:20px}
 .song p{margin:4px 0 0;font-size:14px;line-height:1.35;color:#ecd6bf}
+.more-box{padding:0 14px 10px;background:rgba(20,12,9,.78)}
+.more-box summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--accent);border-top:1px solid rgba(245,230,211,.15)}
+.more-box summary::-webkit-details-marker{display:none}
+.more-box summary::after{content:"▾"}
+.more-box[open] summary::after{content:"▴"}
+.more-box .ll{display:none}
+.more-box[open] .ll{display:inline}
+.more-box[open] .lm{display:none}
+.song .more-box p{margin:0 0 6px;font-size:14px;line-height:1.55;color:#ecd6bf}
 .dots{display:flex;flex-direction:column;align-items:center;gap:6px}
 .dots .d{display:flex;gap:2px}
 .dot{width:24px;height:24px;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
@@ -112,8 +121,8 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 .more{font-size:13px;color:var(--accent)}
 
 /* Bottom */
-.reflex{flex:999 1 560px;min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
-.fuentes{flex:1 1 360px;min-width:300px;padding:22px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.reflex{flex:1 1 100%;min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px}
+.fuentes{flex:1 1 100%;min-width:0;padding:22px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .reflex h2,.fuentes h2{font-family:'Pinyon Script',cursive;
   font-size:38px;
   line-height:1.1;}
@@ -121,9 +130,16 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 .rbody{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
 .rimg{flex:0 0 210px;width:210px;height:116px;border-radius:14px;border:1px solid rgba(242,178,122,.5);background:linear-gradient(180deg,#e8914f,#b9552f 45%,#3a1d14) center/cover;overflow:hidden}
 .rtext{flex:1 1 320px;min-width:0}
-.rtext p{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}
-.rtext a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;text-decoration:none}
+.rtext p{margin:0 0 12px;font-size:16px;line-height:1.55;color:var(--soft)}
+.rtext p:last-child{margin-bottom:0}
+.rtext .txt{position:relative;overflow:hidden}
+.rtext .txt.collapsed{max-height:7.8em}
+.rtext .txt.collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.6em;background:linear-gradient(rgba(42,28,22,0),rgba(42,28,22,.98))}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--accent);font-size:15px}
 .fuentes p{margin:0;font-size:16px;color:var(--soft)}
+.refs{width:100%;margin:0;padding-left:1.6em;columns:2 340px;column-gap:40px;font-size:14px;line-height:1.5;color:var(--soft)}
+.refs li{break-inside:avoid;margin-bottom:8px;overflow-wrap:anywhere}
+.fuentes .note{width:100%;margin:6px 0 0;padding-top:14px;border-top:1px solid rgba(245,230,211,.2);font-size:14px;font-style:italic;color:#e7c9a9}
 .btn-line{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--cream);color:var(--cream);text-decoration:none;font-size:16px;margin-top:6px}
 
 @media (max-width:640px){
@@ -217,8 +233,12 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
     <div class="rbody">
       <div class="rimg" role="img" aria-label="Foto familiar"></div>
       <div class="rtext">
-        <p>La música ha sido mucho más que un acompañamiento en la historia de mi familia. A través de las canciones pude descubrir recuerdos, experiencias y formas distintas de entender la vida. Cada generación conserva una relación particular con la música, y en conjunto forman una banda sonora que nos identifica...</p>
-        <a href="#">Leer más <span aria-hidden="true">→</span></a>
+        <div class="txt collapsed" id="rText">
+          <p>Elaborar este proyecto fue una experiencia novedosa, curiosa e incluso divertida, personalmente me permitió encontrar grandes enseñanzas en algo tan cotidiano como lo es la música, un elemento que muchas veces simplemente acompaña nuestro día a día sin que nos detengamos a pensar en lo que representa. Un elemento que termina siendo arte.</p>
+          <p>Creo que hacer las entrevistas, la investigación y relacionarlo con lo que aprendí en el curso, cambia mi perspectiva. Dejé de ver la música como algo superficial o únicamente acompañador y empecé a reconocer que en realidad está hecha con un porqué y un para qué, capaz de influir en una persona, representar una cultura e incluso reflejar realidades sociales.</p>
+          <p>Al analizar las canciones de mis papás comprendí que su significado no depende exclusivamente de la letra, sino también de las experiencias de quien las escucha y de cómo los hacen sentir. Porque al igual como concluí en el video, una misma canción puede representar el amor y la responsabilidad para mi papá, conservar un recuerdo importante para mi mamá o, en mi caso, despertar sensaciones y recuerdos de mi infancia en Boyacá. Este proyecto me permitió entender que la música también es una forma de construir y conservar la memoria y la identidad.</p>
+        </div>
+        <button class="linkbtn" id="rToggle" type="button" aria-expanded="false" aria-controls="rText"><span id="rToggleLbl">Leer más</span> <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </section>
@@ -228,8 +248,19 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
       <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#f5e6d3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M4 16a4 4 0 0 1 4-4h12"/></svg>
       <h2>Fuentes consultadas</h2>
     </div>
-    <p>Conoce las referencias de este proyecto.</p>
-    <a class="btn-line" href="#">Ver referencias <span aria-hidden="true">→</span></a>
+    <ol class="refs">
+      <li><a href="https://www.letras.com/alzate/amor-verdadero/english.html" target="_blank" rel="noopener">https://www.letras.com/alzate/amor-verdadero/english.html</a></li>
+      <li><a href="https://www.letras.com/vicente-fernandez/el-hombre-que-mas-te-amo/" target="_blank" rel="noopener">https://www.letras.com/vicente-fernandez/el-hombre-que-mas-te-amo/</a></li>
+      <li><a href="https://www.musica.com/letras.asp?letra=1101885" target="_blank" rel="noopener">https://www.musica.com/letras.asp?letra=1101885</a></li>
+      <li><a href="https://www.letras.com/julio-miranda/egoismo/significado.html" target="_blank" rel="noopener">https://www.letras.com/julio-miranda/egoismo/significado.html</a></li>
+      <li><a href="https://musica.llanera.com/julio-miranda/61/74" target="_blank" rel="noopener">https://musica.llanera.com/julio-miranda/61/74</a></li>
+      <li><a href="https://www.eltiempo.com/cultura/musica-y-libros/cancion-dulcito-e-coco-del-album-a-la-mar-de-vicente-garcia-83808" target="_blank" rel="noopener">https://www.eltiempo.com/cultura/musica-y-libros/cancion-dulcito-e-coco-del-album-a-la-mar-de-vicente-garcia-83808</a></li>
+      <li><a href="https://es.scribd.com/document/468213630/Analisis-Dulcito-e-Coco" target="_blank" rel="noopener">https://es.scribd.com/document/468213630/Analisis-Dulcito-e-Coco</a></li>
+      <li><a href="https://www.uniminutoradio.com.co/la-carranga-un-ritmo-autoctono-y-representativo-de-boyaca-parte-ii/" target="_blank" rel="noopener">https://www.uniminutoradio.com.co/la-carranga-un-ritmo-autoctono-y-representativo-de-boyaca-parte-ii/</a></li>
+      <li><a href="https://www.youtube.com/watch?v=TAFBG8xFrBQ&amp;list=PLQSraNTlaGFQ&amp;index=6" target="_blank" rel="noopener">https://www.youtube.com/watch?v=TAFBG8xFrBQ&amp;list=PLQSraNTlaGFQ&amp;index=6</a></li>
+      <li>Apuntes de clase Música Latinoamericana</li>
+    </ol>
+    <p class="note">El diseño de la página web fue desarrollado en GitHub, pero apoyado por IA. Claude para uso de diseño, espacios y fuentes.</p>
   </section>
 </div>
 
@@ -253,12 +284,12 @@ const PLAYLIST_URL = "https://youtube.com/playlist?list=PLQSraNTlaGFQ&si=IdT21Dy
 //   url   = enlace de YouTube / Spotify / SoundCloud, o un audio ("audios/cancion1.mp3")
 //   img   = foto opcional ("fotos/cancion1.jpg"); si está vacío usa el color
 const SONGS = [
-  { title:"Canción 1", sub:"Amor verdadero - Alzate",                  gen:"Entrevista 1", url:"https://youtu.be/i9zxCWx8OFw?si=Nfb5yiIlxjkJYjTc", img:"https://i.ytimg.com/vi/i9zxCWx8OFw/hqdefault.jpg", color:"linear-gradient(135deg,#c8803d,#7a3f1d)" },
-  { title:"Canción 2", sub:"El hombre que más te amó - Vicente Fernández", gen:"Entrevista 1", url:"https://youtu.be/766KUKzDX0E?si=GJpyHAIGVutCQrL5", img:"https://i.ytimg.com/vi/766KUKzDX0E/hqdefault.jpg", color:"linear-gradient(135deg,#d9893f,#5a2c14)" },
-  { title:"Canción 3", sub:"Mi niña bonita - Vicente Fernández",       gen:"Entrevista 2", url:"https://youtu.be/r9RMSGVAkfQ?si=eBAQLFu_PruJA3K2", img:"https://i.ytimg.com/vi/r9RMSGVAkfQ/hqdefault.jpg", color:"linear-gradient(135deg,#7d8a8f,#4a3a33)" },
-  { title:"Canción 4", sub:"Egoísmo - Julio Miranda",                  gen:"Entrevista 2", url:"https://youtu.be/2HMB5Vh7oUc?si=WkdUXNj23NJhLS40", img:"https://i.ytimg.com/vi/2HMB5Vh7oUc/hqdefault.jpg", color:"linear-gradient(135deg,#5a3b32,#1d1210)" },
-  { title:"Canción 5", sub:"Dulcito e' coco - Vicente García",         gen:"Autoría",      url:"https://youtu.be/cTrUFzZi-TM?si=ldtOzJYw8vDjj5Ou", img:"https://i.ytimg.com/vi/cTrUFzZi-TM/hqdefault.jpg", color:"linear-gradient(135deg,#b88a68,#6b4430)" },
-  { title:"Canción 6", sub:"La rosa mentirosa - San Miguelito",        gen:"Autoría",      url:"https://youtu.be/TAFBG8xFrBQ?si=-14eL8JUS2MYTzzt", img:"https://i.ytimg.com/vi/TAFBG8xFrBQ/hqdefault.jpg", color:"linear-gradient(135deg,#d8663a,#7a2a18)" }
+  { title:"Canción 1", sub:"Amor verdadero - Alzate",                  gen:"Entrevista 1", more:"Canción escogida por mi papá, para él es la voz de un papá que trata de proteger a los hijos y trabajar para que no les falte nada. Al escucharla piensa en mí. Me dijo que sin hijos la canción no significaría lo mismo. Caracterizada por ser música popular colombiana que cuenta experiencias cotidianas con lenguaje sencillo, relacionada a herencia europea.", url:"https://youtu.be/i9zxCWx8OFw?si=Nfb5yiIlxjkJYjTc", img:"https://i.ytimg.com/vi/i9zxCWx8OFw/hqdefault.jpg", color:"linear-gradient(135deg,#c8803d,#7a3f1d)" },
+  { title:"Canción 2", sub:"El hombre que más te amó - Vicente Fernández", gen:"Entrevista 1", more:"Canción que habla del paso de los años, para mi papá significa que quiere que sus hijos recuerden que siempre los amó. Le recuerda a su papá y a las películas de Vicente Fernández que veía de niño. Es una ranchera mexicana, con versos que destacan la herencia europea, como la copla.", url:"https://youtu.be/766KUKzDX0E?si=GJpyHAIGVutCQrL5", img:"https://i.ytimg.com/vi/766KUKzDX0E/hqdefault.jpg", color:"linear-gradient(135deg,#d9893f,#5a2c14)" },
+  { title:"Canción 3", sub:"Mi niña bonita - Vicente Fernández",       gen:"Entrevista 2", more:"Ranchera mexicana, la misma tradición de la anterior. Para mi mamá es su embarazo y mi nacimiento, ella esperó un niño hasta el día del parto y nací yo. Canción muy emotiva para ella.", url:"https://youtu.be/r9RMSGVAkfQ?si=eBAQLFu_PruJA3K2", img:"https://i.ytimg.com/vi/r9RMSGVAkfQ/hqdefault.jpg", color:"linear-gradient(135deg,#7d8a8f,#4a3a33)" },
+  { title:"Canción 4", sub:"Egoísmo - Julio Miranda",                  gen:"Entrevista 2", more:"Canción llanera venezolana que expresa identidad cultural y raíces, otro rasgo visto en clase. Es una canción con la cual mi mamá se identifica: “el lugar donde uno nace y sus padres lo definen, y a uno le toca lo que le toca”.", url:"https://youtu.be/2HMB5Vh7oUc?si=WkdUXNj23NJhLS40", img:"https://i.ytimg.com/vi/2HMB5Vh7oUc/hqdefault.jpg", color:"linear-gradient(135deg,#5a3b32,#1d1210)" },
+  { title:"Canción 5", sub:"Dulcito e' coco - Vicente García",         gen:"Autoría", more:"Su origen caribeño (el artista es dominicano) y su percusión, que relaciono con la herencia africana. No cuenta una historia de mi vida. Me gusta por su sonido natural, tranquilo y a la vez movido, personalmente es una canción sensorial.", url:"https://youtu.be/cTrUFzZi-TM?si=ldtOzJYw8vDjj5Ou", img:"https://i.ytimg.com/vi/cTrUFzZi-TM/hqdefault.jpg", color:"linear-gradient(135deg,#b88a68,#6b4430)" },
+  { title:"Canción 6", sub:"La rosa mentirosa - San Miguelito",        gen:"Autoría", more:"La carranga es un género nativo de Boyacá, de origen campesino, y expresa la identidad de un pueblo. Crecí en Boyacá escuchándola y bailándola en las fiestas, y la cantaba con mi abuela cuando tenía entre seis y ocho años. Me da nostalgia y alegría.", url:"https://youtu.be/TAFBG8xFrBQ?si=-14eL8JUS2MYTzzt", img:"https://i.ytimg.com/vi/TAFBG8xFrBQ/hqdefault.jpg", color:"linear-gradient(135deg,#d8663a,#7a2a18)" }
 ];
 
 /* ===================== DE AQUÍ PARA ABAJO NO TOCAR ===================== */
@@ -268,7 +299,7 @@ const PAUSE = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24
 const PER_VIEW = 4;
 const ALLOW = "autoplay; encrypted-media; clipboard-write; picture-in-picture; fullscreen";
 // playing = número de la canción que suena; where = "side" (playlist) o "card" (reproductor)
-let state = { query:"", start:0, playing:-1, where:"", heroOn:false };
+let state = { query:"", start:0, playing:-1, where:"", heroOn:false, open:{} };
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -357,6 +388,7 @@ function renderCards(){
         <div><h3>${esc(s.title)}</h3><p>${esc(s.sub)}</p></div>
         <button class="play" type="button" data-i="${s.i}" data-w="card" aria-label="${on?'Cerrar':'Reproducir'} ${esc(s.title)}">${on?PAUSE:PLAY}</button>
       </div>
+      ${s.more ? `<details class="more-box" data-k="${s.i}"${state.open[s.i] ? ' open' : ''}><summary><span class="lm">Leer más</span><span class="ll">Leer menos</span></summary><p>${esc(s.more)}</p></details>` : ''}
     </article>`;
   }).join("");
 
@@ -398,6 +430,19 @@ $("next").addEventListener("click", () => navigate(() => { state.start = Math.mi
 $("q").addEventListener("input", (e) => { state.query = e.target.value; state.start = 0; state.playing = -1; renderSide(); renderCards(); });
 $("videoBtn").addEventListener("click", openHero);
 $("bigPlay").addEventListener("click", openHero);
+
+// Recuerda qué "Leer más" de las canciones están abiertos
+document.addEventListener("toggle", (e) => {
+  const d = e.target;
+  if (d && d.matches && d.matches("details[data-k]")) state.open[d.dataset.k] = d.open;
+}, true);
+
+// "Leer más" de la reflexión final
+$("rToggle").addEventListener("click", () => {
+  const collapsed = $("rText").classList.toggle("collapsed");
+  $("rToggle").setAttribute("aria-expanded", String(!collapsed));
+  $("rToggleLbl").textContent = collapsed ? "Leer más" : "Leer menos";
+});
 
 /* ---------- Inicio ---------- */
 $("plLink").href = PLAYLIST_URL;
