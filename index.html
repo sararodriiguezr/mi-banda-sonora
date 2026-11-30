@@ -45,13 +45,13 @@ nav a.active{background:var(--accent);color:var(--dark);font-weight:700;padding:
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* Hero (video principal) */
-.hero{position:relative;overflow:hidden;flex:999 1 600px;min-width:0;min-height:420px;background:linear-gradient(100deg,#2a1810 0%,#3b2216 55%,#5a3320 100%)}
-.vinyl{position:absolute;right:-120px;bottom:-150px;width:560px;height:560px;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.5);
+.hero{position:relative;overflow:hidden;flex:999 1 600px;min-width:0;min-height:420px;background:linear-gradient(90deg,rgba(26,17,13,.88) 0%, rgba(42,24,16,.65) 55%, rgba(26,17,13,.35) 100%),url('./descarga.jpeg') center / cover no-repeat;}
+.vinyl{display:none;position:absolute;right:-120px;bottom:-150px;width:560px;height:560px;border-radius:50%;box-shadow:0 20px 60px rgba(0,0,0,.5);
   background:
    conic-gradient(from 20deg,rgba(255,255,255,0) 0 18%,rgba(255,255,255,.14) 24%,rgba(255,255,255,0) 30% 68%,rgba(255,255,255,.12) 74%,rgba(255,255,255,0) 80%),
    radial-gradient(circle at center,#1a1a1a 0 2.5%,#e07a50 3% 16%,#151515 16.5% 17.5%,transparent 17.5%),
    repeating-radial-gradient(circle at center,#0c0c0c 0 2px,#1c1c1c 3px 4px)}
-.arm{position:absolute;right:60px;top:-30px;width:12px;height:330px;border-radius:6px;background:linear-gradient(90deg,#8a6a4a,#d9b88f,#8a6a4a);transform:rotate(28deg);transform-origin:top center;opacity:.85}
+.arm{display:none;position:absolute;right:60px;top:-30px;width:12px;height:330px;border-radius:6px;background:linear-gradient(90deg,#8a6a4a,#d9b88f,#8a6a4a);transform:rotate(28deg);transform-origin:top center;opacity:.85}
 .hero-body{position:relative;z-index:1;padding:40px 44px;max-width:640px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
 .pill{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(242,178,122,.22);font-size:13px}
 .hero h1{font-size:clamp(42px,5.4vw,76px);line-height:1.04}
